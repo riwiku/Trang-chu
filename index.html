@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Không Gian Số | Cổng truy cập</title>
+<style>
+:root{--bg:#0b1220;--panel:#17243a;--line:rgba(177,198,230,.14);--text:#edf4ff;--muted:#9aacc6;--a:#aab5ff;--b:#70ead7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 520px at 8% -10%,rgba(89,109,255,.25),transparent 65%),radial-gradient(760px 480px at 100% 8%,rgba(45,212,191,.15),transparent 62%),linear-gradient(145deg,#0b1220,#101a2b 52%,#0a1321);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 82%)}
+.shell{width:min(1120px,calc(100% - 36px));margin:auto;position:relative}
+header{padding:28px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}.brand-mark{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:linear-gradient(135deg,#8998ff,#56d9c7);color:#0b1422;box-shadow:0 8px 28px #6982ff4d}
+.brand-name{font-weight:800;letter-spacing:.2px}.brand-sub{display:block;color:var(--muted);font-size:11px;margin-top:2px;font-weight:500}.header-pill{border:1px solid var(--line);border-radius:999px;padding:9px 13px;color:var(--muted);font-size:12px;background:#ffffff09}
+.hero{padding:64px 0 36px;max-width:760px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#b9c5ff;font-size:12px;font-weight:750;letter-spacing:1.3px;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:1px;background:var(--b)}
+h1{margin:18px 0 14px;font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-2.3px}h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:16px;line-height:1.75;max-width:620px;margin:0}
+.toolbar{display:flex;align-items:center;gap:12px;margin:22px 0 30px;flex-wrap:wrap}.search-wrap{flex:1 1 270px;position:relative}.search-wrap span{position:absolute;left:16px;top:50%;transform:translateY(-50%);opacity:.7}
+input[type=search]{width:100%;border:1px solid var(--line);outline:none;border-radius:14px;padding:14px 16px 14px 44px;background:#ffffff0e;color:var(--text);font:inherit;font-size:14px;transition:.2s}input[type=search]:focus{border-color:#8b9cffaa;box-shadow:0 0 0 4px #8b9cff1a}input::placeholder{color:#8192ad}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);border-radius:999px;padding:10px 14px;background:#ffffff09;color:var(--muted);cursor:pointer;font:inherit;font-size:12px;font-weight:700;transition:.2s}.filter:hover{color:var(--text);border-color:#8b9cff66}.filter.active{color:#10182a;background:linear-gradient(110deg,var(--a),var(--b));border-color:transparent}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:10px 0 16px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.4px}.section-head p{color:var(--muted);font-size:12px;margin:5px 0 0}#resultCount{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding-bottom:60px}.card{min-height:190px;position:relative;display:flex;flex-direction:column;padding:19px;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,rgba(29,44,69,.9),rgba(17,28,46,.82));box-shadow:0 8px 26px #0002;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
+.card:after{content:"";position:absolute;width:150px;height:150px;right:-70px;top:-80px;border-radius:50%;background:var(--glow,rgba(139,156,255,.14));filter:blur(2px)}.card:hover{transform:translateY(-5px);border-color:#8b9cff77;box-shadow:0 22px 60px #0005}
+.card-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.app-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:#8b9cff24;border:1px solid #ffffff14}.tag{color:#b9c7df;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.card h3{font-size:17px;margin:19px 0 7px;letter-spacing:-.3px;position:relative;z-index:1}.card p{color:var(--muted);font-size:12px;line-height:1.6;margin:0;position:relative;z-index:1}.card-foot{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;color:#c2ccdf;font-size:11px;font-weight:750;position:relative;z-index:1}.arrow{font-size:17px;color:var(--b);transition:transform .2s}.card:hover .arrow{transform:translate(3px,-2px)}
+.empty{display:none;grid-column:1/-1;padding:40px 20px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:20px 0 28px;color:#7f90aa;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:48px}}
+@media(max-width:560px){.shell{width:min(100% - 26px,1120px)}header{padding-top:18px}.header-pill{display:none}.hero{padding:48px 0 28px}h1{letter-spacing:-1.5px}.hero p{font-size:14px}.toolbar{margin-top:20px}.filters{width:100%}.filter{flex:1}.grid{grid-template-columns:1fr;gap:11px}.card{min-height:166px}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body><div class="shell">
+<header><a class="brand" href="#"><div class="brand-mark">✦</div><div><div class="brand-name">KHÔNG GIAN SỐ</div><span class="brand-sub">CỔNG TRUY CẬP CÁ NHÂN</span></div></a><div class="header-pill">✧ Một nơi · Mọi công cụ</div></header>
+<main>
+<section class="hero"><div class="eyebrow">YOUR DIGITAL HUB</div><h1>Mọi thứ bạn cần,<br><span>ngay trong tầm tay.</span></h1><p>Tập hợp các website học tập, công cụ và dự án của bạn tại một nơi. Chọn một lối tắt để bắt đầu.</p></section>
+<div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Tìm website theo tên hoặc mô tả..." autocomplete="off"></div><div class="filters" id="filters"></div></div>
+<section><div class="section-head"><div><h2>Thư viện website</h2><p>Các trang được sắp xếp theo danh mục.</p></div><div id="resultCount"></div></div><div class="grid" id="siteGrid"><div class="empty" id="emptyState">Không tìm thấy website phù hợp. Thử từ khóa khác nhé.</div></div></section>
+</main><footer><span>© <span id="year"></span> Không Gian Số</span><span>Được thiết kế để mở rộng dễ dàng.</span></footer>
+</div>
+<script>
+/*
+  DANH SÁCH WEBSITE — CHỈ CẦN THÊM OBJECT MỚI VÀO MẢNG NÀY.
+  name: Tên | url: Đường dẫn đầy đủ | description: Mô tả
+  category: Danh mục | icon: Emoji | label: Nhãn nhỏ
+*/
+const websites = [
+  {
+    name: "Ôn Tập Trắc Nghiệm Tin Học 12",
+    url: "https://riwiku.github.io/web-on-tap/",
+    description: "Luyện tập trắc nghiệm Tin học 12, ôn tập theo bài và tạo đề thi thử từ ngân hàng câu hỏi.",
+    category: "Học tập",
+    icon: "💻",
+    label: "TIN HỌC 12"
+  }
+
+  // THÊM WEBSITE MỚI THEO MẪU:
+  // ,{
+  //   name: "Tên website",
+  //   url: "https://example.com",
+  //   description: "Mô tả ngắn về website.",
+  //   category: "Công cụ",
+  //   icon: "🧰",
+  //   label: "TIỆN ÍCH"
+  // }
+];
+const grid=document.getElementById("siteGrid"),filtersEl=document.getElementById("filters"),searchInput=document.getElementById("searchInput"),emptyState=document.getElementById("emptyState");
+const categories=["Tất cả",...new Set(websites.map(s=>s.category))];let activeCategory="Tất cả";
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderFilters(){filtersEl.innerHTML="";categories.forEach(category=>{const b=document.createElement("button");b.className="filter"+(activeCategory===category?" active":"");b.textContent=category;b.addEventListener("click",()=>{activeCategory=category;renderFilters();renderSites();});filtersEl.appendChild(b);});}
+function renderSites(){grid.querySelectorAll(".card").forEach(c=>c.remove());const term=searchInput.value.trim().toLocaleLowerCase("vi");const list=websites.filter(s=>(activeCategory==="Tất cả"||s.category===activeCategory)&&`${s.name} ${s.description} ${s.category} ${s.label||""}`.toLocaleLowerCase("vi").includes(term));list.forEach((s,i)=>{const a=document.createElement("a");a.className="card";a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";a.style.setProperty("--glow",i%2?"rgba(94,234,212,.13)":"rgba(139,156,255,.16)");a.innerHTML=`<div class="card-top"><div class="app-icon">${escapeHTML(s.icon||"🌐")}</div><span class="tag">${escapeHTML(s.label||s.category)}</span></div><h3>${escapeHTML(s.name)}</h3><p>${escapeHTML(s.description||"Mở website để khám phá.")}</p><div class="card-foot"><span>MỞ WEBSITE</span><span class="arrow">↗</span></div>`;grid.insertBefore(a,emptyState);});emptyState.style.display=list.length?"none":"block";document.getElementById("resultCount").textContent=`${list.length} website`;}
+searchInput.addEventListener("input",renderSites);document.getElementById("year").textContent=new Date().getFullYear();renderFilters();renderSites();
+</script></body></html>
