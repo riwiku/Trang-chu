@@ -169,6 +169,32 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;color:#7f90aa;font-s
   .hero{padding:28px 0 18px}h1{letter-spacing:-1.5px}.hero p{font-size:14px}
   .filters{width:100%}.filter{flex:1}.grid{grid-template-columns:1fr;gap:14px}.card{padding:18px}
 }
+
+/* ===== MOBILE: thẻ website thu gọn thành thanh nhỏ, bấm để mở (PC không đổi) ===== */
+@keyframes cardOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.chev{display:none}
+@media(max-width:600px){
+  .grid{gap:10px;padding-bottom:20px}
+  .card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"icon title chev" "icon tag chev";column-gap:12px;row-gap:4px;align-items:center;padding:13px 14px;border-radius:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .24s,box-shadow .24s}
+  .card:before{height:3px}
+  .card:not(.coming-soon):hover{transform:none}
+  .card-top{display:contents}
+  .app-icon{grid-area:icon;width:40px;height:40px;font-size:19px;border-radius:12px}
+  .tag{grid-area:tag;justify-self:start;font-size:9.5px;padding:3px 8px;letter-spacing:.5px}
+  .card h3{grid-area:title;margin:0;font-size:15px;line-height:1.25}
+  .chev{display:grid;grid-area:chev;place-items:center;width:28px;height:28px;border-radius:50%;font-size:13px;color:var(--c1);background:rgba(var(--c-rgb),.14);border:1px solid rgba(var(--c-rgb),.3);transition:transform .25s}
+  .card.open .chev{transform:rotate(180deg)}
+  .card .wm-icon,.card .card-desc,.card .feature-box,.card .card-foot{display:none}
+  .card.open{border-color:rgba(var(--c-rgb),.6);box-shadow:0 14px 34px rgba(0,0,0,.42),0 0 22px rgba(var(--c-rgb),.18)}
+  .card.open .wm-icon{display:block;bottom:56px}
+  .card.open .card-desc{display:block;grid-column:1/-1;margin-top:12px;animation:cardOpen .28s ease-out}
+  .card.open .feature-box{display:block;grid-column:1/-1;margin-top:12px;animation:cardOpen .3s ease-out .04s backwards}
+  .card.open .card-foot{display:flex;grid-column:1/-1;padding-top:14px;animation:cardOpen .32s ease-out .08s backwards}
+}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){
+  .card.open .card-desc,.card.open .feature-box,.card.open .card-foot{animation:none}
+  .chev{transition:none}
+}
 </style>
 </head>
 <body><div class="shell">
@@ -346,6 +372,7 @@ function renderFilters(){
   });
 }
 
+const mobileMQ=window.matchMedia("(max-width:600px)");
 function renderSites(){
   grid.querySelectorAll(".card").forEach(c=>c.remove());
   const term=searchInput.value.trim().toLocaleLowerCase("vi");
@@ -373,6 +400,19 @@ function renderSites(){
       cardEl.style.setProperty("--my",`${e.clientY-r.top}px`);
     });
 
+    // Trên điện thoại: thẻ là 1 thanh nhỏ, bấm để mở/đóng (nút "Truy cập" mới mở website)
+    if(mobileMQ.matches) cardEl.setAttribute("aria-expanded","false");
+    cardEl.addEventListener("click",e=>{
+      if(!mobileMQ.matches) return;
+      const isOpen=cardEl.classList.contains("open");
+      if(isOpen && !s.comingSoon && e.target.closest(".cta-pill")) return;
+      e.preventDefault();
+      grid.querySelectorAll(".card.open").forEach(c=>{if(c!==cardEl){c.classList.remove("open");c.setAttribute("aria-expanded","false");}});
+      cardEl.classList.toggle("open",!isOpen);
+      cardEl.setAttribute("aria-expanded",String(!isOpen));
+      if(!isOpen) setTimeout(()=>cardEl.scrollIntoView({block:"nearest",behavior:"smooth"}),260);
+    });
+
     const featuresHTML = (s.features && s.features.length) ? `
       <div class="feature-box">
         <div class="feature-title">${s.comingSoon ? "🛠️ Dự kiến triển khai" : "✨ Tính năng nổi bật"}</div>
@@ -392,6 +432,7 @@ function renderSites(){
         <div class="app-icon">${escapeHTML(s.icon||"🌐")}</div>
         <span class="tag"><span class="tag-dot"></span>${escapeHTML(s.label||s.category)}</span>
       </div>
+      <span class="chev" aria-hidden="true">▾</span>
       <h3>${escapeHTML(s.name)}</h3>
       <p class="card-desc">${escapeHTML(s.description||"Mở website để khám phá.")}</p>
       ${featuresHTML}
